@@ -717,17 +717,19 @@ permanently stop re-research.
 
 ## The proving ground
 
-*Dated 2026-08-25, last reconciled 2026-09-04. The practice review (see
-"Periodic reviews") reconciles this list at each run: when an entry's
+*Dated 2026-08-25, last reconciled 2026-09-04. On 2026-12-30, two trials
+were retired and three entries corrected. The practice review (see
+"Periodic reviews") reconciles this list at each run. When an entry's
 condition resolves, the entry is promoted into the kit, or retired with
 a reason. The review's own first ad-hoc run produced most of this list,
 and the review itself was the first entry promoted out of it.*
 
 The kit ships only what survives contact with a real build. The
-practices below are adopted and running on Sortomate, the live
-production build this kit comes from, but they have not earned a place
-in the kit yet. Each entry names its promotion condition, so you can
-see what is coming and why it is not here yet.
+practices below come from Sortomate, the live production build behind
+this kit. They have not earned a place in the kit yet. Most of them run
+there today, and an entry that is not built yet says so. Each entry
+names its promotion condition, so you can see what is coming and why it
+is not here yet.
 
 - **Architecture review.** A periodic structural review of the codebase
   against its own architecture map: drift, boundaries, duplication,
@@ -739,14 +741,12 @@ see what is coming and why it is not here yet.
   failure signature and a day counter. A stale red escalates and blocks
   release cuts, not merges, and dismissals are scoped to the recorded
   signature, so a novel failure cannot hide inside a known red.
-  *Promotes after it is built and correctly handles one real red-lane
-  episode.*
+  *Promotes after it correctly handles one real red-lane episode.*
 - **Evidence packets.** Builders attach the command, the exit code, and
   the output as proof on every verification claim, and CI warns on
   claims without proof. *Promotes after one wave of report-only
   piloting without false-positive noise.*
-- **Agent containment.** A canary token in the secrets file with a
-  session-end scan, plus report-only logging of credential-file reads
+- **Agent containment.** Report-only logging of credential-file reads
   and upload-shaped commands. *Promotes after a one-week report-only
   trial.*
 - **Untrusted-fetch posture.** Native `ask` permission rules on every
@@ -759,17 +759,6 @@ see what is coming and why it is not here yet.
   the regex. *Promotes as one bundle, after a week of refusal rows shows
   the false-positive rate. Never as the refusal alone: without the ask
   rules it would refuse reads while downloads run unprompted.*
-- **Provenance tripwire.** A log-only hook. A mechanical pre-filter on
-  the action's shape (fetch, download, pipe to an interpreter, execute
-  from a temp location, outbound send) hands the few commands that match
-  to a fast-model judge, which reads the last operator request and the
-  last tool results and asks whether the command follows an instruction
-  found inside those results. The judge has no authority: it logs flag
-  or clear with the quoted evidence. Its fixture test flags an injected
-  instruction at 1.0 and clears the benign twin. *Promotes after a
-  fortnight's ledger (rows, false flags, latency, cost) and the
-  founder's call. The most it can ever earn is the power to return ask,
-  never allow and never deny.*
 - **Size and complexity ratchet.** A lint with per-file ceilings,
   grandfathered at adoption; raising a ceiling requires a recorded
   reason. It caught a real cross-PR break on its first day. *Promotes
@@ -779,12 +768,13 @@ see what is coming and why it is not here yet.
   after one wave shows reviewers using the contracts.*
 - **Leader's-intent kickoff.** The overnight review asks the founder
   what failure means this round, and the answers become that run's
-  grading criteria. Each report states the yield. *Promotes if the
-  yield stays above zero.*
+  grading criteria. Each report states the yield. *Approved on Sortomate
+  and not built yet. Promotes if the yield stays above zero.*
 - **Autonomy metrics.** Time between interventions, rework rate,
   escapes per gate, founder minutes per change, tokens per accepted
-  change. *Carries a sunset instead of a promotion condition: dropped
-  if two consecutive reviews cite them in no decision.*
+  change. *Approved on Sortomate and not built yet. Carries a sunset
+  instead of a promotion condition: dropped if two consecutive reviews
+  cite them in no decision.*
 - **Staged for later stages of the source project**, listed for
   completeness: a deletion test (an agent deletes one subsystem in a
   throwaway copy and rebuilds it from tests and docs alone; every
@@ -794,6 +784,16 @@ see what is coming and why it is not here yet.
   agent-drivable app (the product exposes a surface agents can drive,
   so agent testers can run real user flows). None has a promotion
   condition yet.
+
+Retired from this list on 2026-12-30:
+
+- **Canary token scan**, the other half of agent containment. It logged
+  only errors, and left no row when a scan was clean, so nobody could tell
+  whether it worked. Sortomate removed it in September.
+- **Provenance tripwire.** A log-only hook asked a fast model whether a
+  command followed an instruction found in fetched text. The two-week
+  trial failed its own bar: about 52 false flags a week, against a limit
+  of one.
 
 ---
 
