@@ -133,17 +133,6 @@ or drop. Record the decision on the trial's issue. The issue is the
 decision-of-record; a standing rule then points at it instead of
 restating it.
 
-## Calibration ledger: keep every overrule
-
-Reviewers re-guess the founder's bar every round, and each overrule is
-training data that usually gets thrown away. Keep a small tracked file.
-Record every founder or coordinator overrule of a reviewer verdict:
-date, finding, verdict, ruling, lesson. Paste the recent disagreements
-into future reviewer prompts as worked examples, so the next reviewer
-inherits the bar instead of guessing at it. The first live entries on
-the source project each carry a lesson; one records a reviewer proven
-wrong by interval arithmetic.
-
 ## Lessons from running the gate
 
 These came from running the gate for real, after the trial that got it
