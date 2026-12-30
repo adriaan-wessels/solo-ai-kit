@@ -154,8 +154,6 @@ const lens = (key, gaps, checks_, over) => Object.assign({
   checks: checks_,
   covered_notes: [],
   skipped: [],
-  verifier_model: 'opus',
-  verifier_effort: 'high',
 }, over || {})
 
 const one = (g, c, lensKey, lensOver) => P.computeRollUp([lens(lensKey || 'quality-eng', [gap(g)], [check(c)], lensOver)])
@@ -407,18 +405,21 @@ eq(P.tierMeets({ model: 'sonnet', effort: 'high' }, { model: 'opus', effort: 'hi
 eq(P.tierMeets({ model: 'opus', effort: 'medium' }, { model: 'opus', effort: 'high' }), false, 'tier: a lower effort fails the floor')
 eq(P.tierMeets({ model: 'fable', effort: 'max' }, { model: 'opus', effort: 'high' }), true, 'tier: a higher tier meets the floor')
 eq(P.tierMeets({ model: 'something-new', effort: 'high' }, { model: 'opus', effort: 'high' }), false, 'tier: an UNKNOWN model does not silently pass')
+// The shipped tiers are equal, so the warning never fires above. Lower the verifier
+// in a copy of the block, and it must.
 {
-  const r = P.computeRollUp([lens('quality-eng', [gap()], [check()], { verifier_model: 'sonnet', verifier_effort: 'high' })])
-  hasNotice(r.notices, 'TIER VIOLATION', 'tier: a verifier REPORTING a lower tier is reported')
+  const low = new Function(`${block.replace(/const VERIFIER_TIER = \{[^}]*\}/, "const VERIFIER_TIER = { model: 'haiku', effort: 'low' }")}
+return PURE_ROLLUP_EXPORTS`)()
+  eq(low.tierOk, false, 'tier: a verifier configured below the finder is not ok')
+  hasNotice(low.computeRollUp([lens('quality-eng', [gap()], [check()])]).notices, 'TIER VIOLATION', 'tier: a verifier configured below the finder is flagged')
 }
-{
-  const r = P.computeRollUp([lens('quality-eng', [gap()], [check()], { verifier_model: null, verifier_effort: null })])
-  hasNotice(r.notices, 'tier-unreported', 'tier: a verifier that reports no tier is reported')
+// A verifier is not asked for its own tier, and an answer it volunteers is ignored.
+for (const own of [{}, { verifier_model: 'haiku', verifier_effort: 'low' }]) {
+  const r = P.computeRollUp([lens('quality-eng', [gap()], [check()], own)])
+  eq(r.notices.length, 0, `tier: a clean lens raises no notice (volunteered tier: ${own.verifier_effort || 'none'})`)
+  eq(r.precision.verifier_tier_requested, P.tierStr(P.VERIFIER_TIER), 'tier: the report prints the requested verifier tier')
 }
-{
-  const r = P.computeRollUp([lens('quality-eng', [gap()], [check()])])
-  noNotice(r.notices, 'TIER VIOLATION', 'tier: an at-floor verifier produces no violation')
-}
+ok(!Object.keys(VERIFY_SCHEMA.properties).some((k) => /model|effort|tier/i.test(k)), 'tier: the verifier schema asks for no model, effort or tier')
 
 // ---- 13. the inward lens is exempt from the outward-source requirement ----------
 {

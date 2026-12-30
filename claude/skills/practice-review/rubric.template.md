@@ -175,8 +175,8 @@ IN-SESSION BAND = P0/P1 with fit yes or partial. Everything else is CAPTURED
 The finder proposes the rating; a refute-by-default verifier scores it
 independently on the same rubric, and the report lists the disagreements. The
 verifier runs at or above the finder's recorded model and effort, on both axes.
-A verifier one tier down is a review one tier down, and the workflow reports it
-rather than hiding it.
+A verifier one tier down is a review one tier down, and the workflow flags a
+verifier configured below the finder.
 
 ## Output per item
 
