@@ -250,6 +250,11 @@ a review investigates a suspected bug and finds it is not real, that
 result is recorded too. The next review then does not re-spend a cycle
 on a lead that is already disproven.
 
+A memory note is advice, not a rule. Since version 2.1.348 (December
+2026), Claude Code no longer presents `MEMORY.md` as instructions the
+model must follow exactly. So a rule that must hold goes in `CLAUDE.md`.
+Better still, it goes in a hook or a test.
+
 *Why:* without the loop, the same correction repeats across sessions.
 The founder re-explains the same preference; agents re-discover the same
 false lead. The loop makes each correction a one-time cost.
