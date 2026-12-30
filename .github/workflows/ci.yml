@@ -7,9 +7,10 @@
 #   1. a syntax check over every script the kit ships;
 #   2. the replay harnesses and selftests, which are the only real test
 #      suites here: guardrail.test.js, subagent-stall-check.test.sh,
-#      session-start.selftest.js, pr-merge-gate.test.js,
-#      mutation-clock-check.test.sh and doc-style-check.selftest.js. Each JS
-#      suite also runs a --prove pass. That pass reintroduces real defects
+#      branch-sweep.test.sh, session-start.selftest.js,
+#      pr-merge-gate.test.js, mutation-clock-check.test.sh and
+#      doc-style-check.selftest.js. Each JS suite and branch-sweep.test.sh
+#      also run a --prove pass. That pass reintroduces real defects
 #      and requires the suite to go red for each one. A suite that cannot
 #      fail is not evidence;
 #   3. the doc-style gate over the lines the change adds.
@@ -112,6 +113,16 @@ jobs:
 
       - name: Stall-check replay harness
         run: bash claude/hooks/subagent-stall-check.test.sh
+
+      # This hook deletes local branches with nobody watching. Its suite runs
+      # in throwaway repos with a stub gh.
+      - name: Branch-sweep replay harness
+        run: bash claude/hooks/branch-sweep.test.sh
+
+      # Same reason as the other --prove steps: a suite is evidence only if
+      # it can fail. This one puts known defects back, one at a time.
+      - name: Branch-sweep suite can fail
+        run: bash claude/hooks/branch-sweep.test.sh --prove
 
       # The mutation clock's decision logic (scripts/mutation-clock-check.sh)
       # is verification machinery too. Its red cases are the controls: a

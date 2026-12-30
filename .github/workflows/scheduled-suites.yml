@@ -44,6 +44,7 @@ jobs:
           set -eu
           node claude/hooks/guardrail.test.js
           bash claude/hooks/subagent-stall-check.test.sh
+          bash claude/hooks/branch-sweep.test.sh
           bash scripts/mutation-clock-check.test.sh
           node claude/hooks/session-start.selftest.js
           node claude/hooks/pr-merge-gate.test.js
@@ -54,6 +55,7 @@ jobs:
           node claude/hooks/guardrail.test.js --prove
           node claude/hooks/session-start.selftest.js --prove
           node claude/hooks/pr-merge-gate.test.js --prove
+          bash claude/hooks/branch-sweep.test.sh --prove
 
       - name: File or refresh the red-suites issue
         if: failure()
