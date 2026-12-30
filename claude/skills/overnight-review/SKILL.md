@@ -550,10 +550,13 @@ review the product at that tier:
   effort:** adversarial verification, security and data-integrity reasoning,
   the regression-catch probe, the "does this feel off / off-philosophy" calls,
   the normative-vs-descriptive splits, and final synthesis/triage. Escalate
-  to your very highest effort tier for the **worst-outcome lens
-  unconditionally, every run, regardless of tracker state**, and for the
-  run's second deep lens: the one the tracker-driven weighting (workstream
-  B's intro) named this run, re-derived each time, never assumed.
+  two lenses to `xhigh`. One is the **worst-outcome lens, unconditionally,
+  every run, regardless of tracker state**. The other is the run's second
+  deep lens. The tracker-driven weighting (workstream B's intro) names it,
+  and you re-derive it each run.
+- **Effort floor:** reviewers and verifiers never run below `high`. Name the
+  level in every spawn. An agent with no level of its own can take the
+  session's level, and sessions can start at `medium`.
 - **Mechanical sweeps -> a faster/cheaper tier:** enumerating files, running
   suites, collecting logs, parsing CI timings, resolving issue states for the
   freshness reconcile.

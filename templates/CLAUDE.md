@@ -174,6 +174,9 @@ are specific instances of these, not a separate list.
      never backgrounds its own tests or builds waiting on a notification
      that (from inside a worker) will never come. A worker ends its turn
      only with the finished deliverable or a named, concrete blocker.
+   - **Effort.** Spawn reviewers and verifiers at effort `high` or above, and
+     name the level in the spawn. A spawn that names none, on the session's
+     model, runs at the session's level. Sessions can start at `medium`.
    - **Worker-prompt boilerplate.** Paste this into every worker's prompt so
      it doesn't inherit the coordinator behavior by default: *"The
      coordinator/worker split (standing rule 3) does NOT apply to you as a

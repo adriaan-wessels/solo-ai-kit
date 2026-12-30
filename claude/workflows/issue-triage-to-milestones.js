@@ -126,7 +126,7 @@ const reports = (await parallel(
       'For each finding give the issue #s, a crisp summary, a severity, and whether it is gating (blocks the current goal — see kit README practice 7 on exit-gate issues — e.g. daily-driver readiness, a launch bar, whatever this project\'s current phase gate is). Also return gatingCandidates: the issue #s that, through your lens, block that goal.\n\n' +
       'Respect the settled strategic calls in CLAUDE.md and any "don\'t relitigate" decision records (kit README practice 7) — only flag them if a NEW open issue genuinely conflicts. You may run "gh issue view <n> --comments" to drill into any issue before judging it.\n\n' +
       'DIGEST:\n' + digestJson,
-      { label: 'lens:' + l.key, phase: 'Lenses', model: 'opus', schema: LENS_FINDINGS }
+      { label: 'lens:' + l.key, phase: 'Lenses', model: 'opus', effort: 'high', schema: LENS_FINDINGS }
     )
   )
 )).filter(Boolean)
