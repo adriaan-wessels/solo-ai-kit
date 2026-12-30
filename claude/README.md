@@ -42,9 +42,9 @@ and wire them in `~/.claude/settings.json`. A machine-global install covers
 every session on the machine, including repos that never ran
 `bootstrap.ps1`.
 
-The other four hooks (`subagent-stall-check.sh`, `branch-sweep.sh`,
-`session-branch-count.sh`, `pr-merge-gate.js`) work per repo: they read the
-current repo's branches or PRs, or keep state in its `.claude/state/`. They
+The other three hooks (`subagent-stall-check.sh`, `branch-sweep.sh`,
+`pr-merge-gate.js`) work per repo. They read the current repo's branches
+or PRs, or keep state in its `.claude/state/`. They
 stay project-level in this kit's source setup. Nothing stops you from
 installing them machine-global too, but the kit does not ship that path.
 
@@ -182,11 +182,6 @@ duplicates.
   `git branch <name> <sha>`. The hook is the backstop. The primary
   mechanism is the standing rule in `templates/CLAUDE.md`: delete the
   local branch in the same step the merge is confirmed.
-- **`hooks/session-branch-count.sh`**: a SessionStart tripwire that injects
-  the local branch and worktree counts as context, and suggests a sweep
-  when either passes a threshold (15 branches / 2 extra worktrees). Pure
-  local git, no fetch, no `gh`, so it costs nothing on the session-start
-  path.
 - **`hooks/pr-merge-gate.js`**: a `PreToolUse` hook that DENIES an explicit
   `gh pr merge` when the PR's most recent `## ...gate...` comment is not a
   clean, current arm. It is the mechanism for the review gate's first lesson

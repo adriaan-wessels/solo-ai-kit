@@ -358,10 +358,8 @@ not looking. The mechanism is a small stack of guardrails:
   one. On the source project, 74 stranded branches had accumulated by
   2026-08-15. The rule: delete the local branch in the same step that
   confirms the merge. The backstop: a sweep hook (`branch-sweep.sh`)
-  deletes only the provably-safe class, writes each deletion's SHA to a
-  ledger for easy restores, and never touches judgment cases. A
-  session-start tripwire injects the branch and worktree counts, so
-  creeping cruft is visible before it becomes a cleanup project.
+  deletes only the provably-safe class and never touches judgment cases.
+  It writes each deletion's SHA to a ledger for easy restores.
 
 *Why:* without these, every merge either waits on a human, which drops
 throughput to the founder's waking hours, or proceeds on an agent's
