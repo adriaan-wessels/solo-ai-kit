@@ -104,8 +104,8 @@ Defaults to tune, not mandates:
 3. **Mechanical telemetry pre-read** (free, no LLM). Collect what the project
    keeps. The kit ships three sources: `.claude/state/hooks.log` (written by
    `hook-log.sh`) for outcome counts, `.claude/state/pr-merge-gate.log`, and
-   `.claude/state/branch-sweep.log`. Add CI durations (`gh run list`) and, if
-   the project keeps one, its gate-calibration ledger. Absence of a source is
+   `.claude/state/branch-sweep.log`. Add CI durations (`gh run list`).
+   Absence of a source is
    a report line, not an error. Collect these from the MAIN checkout's
    `.claude/state`, never from a pinned worktree (`.claude/` state is
    git-ignored and absent there); step 4's `root` is for code reads only.
@@ -194,9 +194,8 @@ Defaults to tune, not mandates:
      automatic raise and never a deletion. An item leaves the list only by the
      founder's decision: adopted, or declined with a one-line reason recorded
      on the roll-up.
-   - **Founder overrules of a level** are appended to the project's
-     calibration ledger, with a source field naming this review, in the same
-     step the founder gives them.
+   - **Founder overrules of a level** are recorded on the roll-up issue, in
+     the same step the founder gives them.
    Update `inventory.md` descriptively for anything adopted. Post the run row
    to the tracker issue's ledger and close the reminder issue.
 

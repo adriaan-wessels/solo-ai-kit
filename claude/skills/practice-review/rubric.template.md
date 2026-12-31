@@ -16,8 +16,8 @@
   failing closed); the rest are judgment the agents apply.
 
   Generalized from the source project's practice rubric. The clause text
-  carries over; three things are yours to choose: the calibration ledger
-  path, the tracker issue, and the filing rules in step 6.
+  carries over. Two things are yours to choose: the tracker issue and the
+  filing rules in step 6.
 -->
 
 Ratings live in the run report only, never as labels. Adoption cost NEVER
@@ -165,18 +165,16 @@ IN-SESSION BAND = P0/P1 with fit yes or partial. Everything else is CAPTURED
   The roll-up is a TRACKER-VISIBLE issue, so it is NOT the detection key's
   seed: see the skill's step 2, which draws the sealed key from gaps absent
   from every roll-up.
-- Founder overrules of a level are appended to
-  <PLACEHOLDER: the project's calibration ledger, for example .claude/review/gate-calibration.jsonl>
-  with a source field naming this review, so the rubric's precision stays
-  measurable.
+- Founder overrules of a level are recorded on the roll-up issue, so the
+  rubric's precision stays measurable.
 
 ## Verifier and tier
 
 The finder proposes the rating; a refute-by-default verifier scores it
 independently on the same rubric, and the report lists the disagreements. The
 verifier runs at or above the finder's recorded model and effort, on both axes.
-A verifier one tier down is a review one tier down, and the workflow reports it
-rather than hiding it.
+A verifier one tier down is a review one tier down, and the workflow flags a
+verifier configured below the finder.
 
 ## Output per item
 
