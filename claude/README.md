@@ -173,14 +173,20 @@ duplicates.
   accumulated on the source project by 2026-08-15). Three modes: `report`
   classifies only (TSV to stdout); `apply` deletes the safe class; `auto`
   is the SubagentStop wiring, rate-limited to hourly, lock-guarded, silent
-  when idle. "Safe" means the branch head is contained in the default
-  branch, or its upstream is gone and a merged PR matches the head name
-  with no open PR reusing it. Everything else is FLAGGED and never deleted
+  when idle. "Safe" means one of two things. The branch head is contained
+  in the default branch. Or its upstream is gone, a merged PR with that
+  name holds the branch's newest commit, and no open PR reuses the name.
+  A commit made after the merge keeps the branch. So does a failed GitHub
+  lookup. A worktree goes only with a safe branch, and only when
+  `git status` lists nothing in it. Files that git ignores go with it.
+  Everything else is FLAGGED and never deleted
   by the hook. Those are judgment cases for a human-approved hygiene pass
   (run `report` first, then decide). Every deletion is appended to
   `.claude/state/branch-sweep.log` with its SHA; restore with
-  `git branch <name> <sha>`. The hook is the backstop. The primary
-  mechanism is the standing rule in `templates/CLAUDE.md`: delete the
+  `git branch <name> <sha>`. `branch-sweep.test.sh` replays the hook in
+  throwaway repos with a stub `gh`. Its `--prove` pass puts known
+  defects back and requires a red for each one. The hook is the backstop. The
+  primary mechanism is the standing rule in `templates/CLAUDE.md`: delete the
   local branch in the same step the merge is confirmed.
 - **`hooks/session-branch-count.sh`**: a SessionStart tripwire that injects
   the local branch and worktree counts as context, and suggests a sweep

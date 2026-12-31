@@ -439,9 +439,9 @@ squash-merge deletes only the remote branch, so every merged PR strands a
 local one unless something cleans it up.
 
 - *Apply*: run `bash .claude/hooks/branch-sweep.sh report` first, then
-  `... apply`. Only the SAFE class is deleted: the branch head is contained
-  in the default branch, or its upstream is gone and a merged PR matches the
-  head name with no open PR reusing it. Every deletion lands in
+  `... apply`. Only the SAFE class is deleted. The branch head is
+  contained in the default branch. Or its upstream is gone, a merged PR
+  holds its newest commit, and no open PR reuses the name. Every deletion lands in
   `.claude/state/branch-sweep.log` with its SHA; restore with
   `git branch <name> <sha>`.
 - *Report only* (also the unanswered-gate fallback): run `report`, delete
